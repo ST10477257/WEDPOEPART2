@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffd600">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <title>Menu — Kota Corner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand">
+        <h1>Kota Corner</h1>
+        <p class="tag">Proudly Township Flavor & Vibe!</p>
+      </div>
+      <div class="header-actions">
+        <button id="cart-toggle-2" class="cart-btn" aria-haspopup="dialog" aria-controls="cart-modal-2" aria-label="Open cart">🛒 <span id="cart-count-2" class="cart-count">0</span></button>
+      </div>
+    </div>
+    <div class="container">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="menu.html" class="active">Menu</a></li>
+          <li><a href="specials.html">Specials</a></li>
+          <li><a href="enquiry.html">Enquiry</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section>
+      <h2>Our Menu</h2>
+      <div class="menu-grid" id="menu-grid">
+        <!-- Full menu items (same as featured + extras) -->
+        <!-- Items are duplicated from index so page is self-contained -->
+        <article class="menu-item" data-id="kota-classic" data-name="Classic Kota" data-price="25">
+          <picture>
+            <source srcset="images/kotaburrito-scaled-1.jpg" type="image/jpeg">
+            <source srcset="images/kotaburrito-scaled-1.webp" type="image/webp">
+            <img src="images/kota-classic.svg" alt="Classic Kota with polony and chips">
+          </picture>
+          <h4>Classic Kota</h4>
+          <p class="desc">Fresh bread, polony, chips, atchar, cheese</p>
+          <p class="price">R25</p>
+          <button class="button add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="menu-item" data-id="kota-chicken" data-name="Chicken Kota" data-price="35">
+          <picture>
+            <source srcset="images/image.png" type="image/png">
+            <img src="images/kota-chicken.svg" alt="Chicken Kota with grilled chicken and cheese">
+          </picture>
+          <h4>Chicken Kota</h4>
+          <p class="desc">Grilled chicken, chips, cheese, atchar</p>
+          <p class="price">R35</p>
+          <button class="button add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="menu-item" data-id="kota-full" data-name="Full House Kota" data-price="55
+        ">
+          <picture>
+            <source srcset="images/Pork-Rib-Kota-7.jpeg" type="image/jpeg">
+            <img src="images/kota-fullhouse.svg" alt="Full House Kota with egg, russian, and toppings">
+          </picture>
+          <h4>Full House Kota</h4>
+          <p class="desc">Russian, egg, chips, cheese, atchar, tomato sauce</p>
+          <p class="price">R45</p>
+          <button class="button add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="menu-item" data-id="kota-veggie" data-name="Veggie Kota" data-price="30">
+          <picture>
+            <source srcset="images/kotaburrito-scaled-1.jpg" type="image/jpeg">
+            <img src="images/kota-veggie.svg" alt="Veggie Kota with grilled vegetables and cheese">
+          </picture>
+          <h4>Veggie Kota</h4>
+          <p class="desc">Chips, cheese, atchar, grilled veggies</p>
+          <p class="price">R30</p>
+          <button class="button add-to-cart">Add to cart</button>
+        </article>
+
+        <article class="menu-item" data-id="kota-beef" data-name="Beef Kota" data-price="50">
+          <picture>
+            <source srcset="images/images.jpg" type="image/jpeg">
+            <img src="images/kota-beef.svg" alt="Beef Kota with spicy mince and toppings">
+          </picture>
+          <h4>Beef Kota</h4>
+          <p class="desc">Minced beef, chips, cheese, atchar</p>
+          <p class="price">R50</p>
+          <button class="button add-to-cart">Add to cart</button>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2025 Kota Corner | Designed by Mbhoni Maluleke</p>
+    </div>
+  </footer>
+
+  <div id="cart-modal-2" class="cart-modal" aria-hidden="true">
+    <div class="cart-panel">
+      <header class="cart-header">
+        <h3>Your Order</h3>
+        <button id="cart-close-2" class="close-btn">✖</button>
+      </header>
+      <div id="cart-items-2" class="cart-items"><p class="empty">Your cart is empty.</p></div>
+      <footer class="cart-footer">
+        <div class="total">Total: <strong id="cart-total-2">R0</strong></div>
+        <div class="cart-actions">
+          <button id="checkout-btn-2" class="button">Checkout</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

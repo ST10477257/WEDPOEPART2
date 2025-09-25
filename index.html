@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kota Corner — Home</title>
+  <meta name="theme-color" content="#ffd600">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="container header-inner">
+      <div class="brand" aria-label="Kota Corner brand">
+        <a href="index.html" class="brand-logo" aria-label="Kota Corner home">
+          <img src="images/LOGO.png" alt="Kota Corner logo" id="site-logo" loading="lazy">
+        </a>
+        <div class="brand-text">
+          <h1>Kota Corner</h1>
+          <p class="tag">Proudly Township Flavor & Vibe!</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="cart-toggle" class="cart-btn" aria-haspopup="dialog" aria-controls="cart-modal" aria-label="Open cart">
+          🛒 <span id="cart-count" class="cart-count">0</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="container">
+      <nav class="main-nav" aria-label="Main Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="specials.html">Specials</a></li>
+          <li><a href="enquiry.html">Enquiry</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="promo" aria-hidden="false">
+      <div class="promo-inner">
+        <strong>Today only:</strong> Get 10% off all pick-up orders — Use code PICKUP10
+      </div>
+    </section>
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h2>Welcome to Kota Corner</h2>
+          <p>The best spot in the neighbourhood for mouth-watering kotas, good vibes, and township spirit. Order online for pickup or delivery.</p>
+          <a href="menu.html" class="button">See Our Menu</a>
+        </div>
+        <div class="hero-media">
+          <picture>
+            <source srcset="images/images.jpg" type="image/jpeg">
+            <source srcset="images/kotaburrito-scaled-1.jpg" type="image/jpeg">
+            <img src="images/kota-fallback.svg" alt="Delicious Kota" loading="lazy">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="featured">
+      <h3>Popular Kota</h3>
+      <div class="menu-grid" id="featured-grid">
+        <article class="menu-item" data-id="kota-feature" data-name="Pork Rib Kota" data-price="55">
+          <picture>
+            <source srcset="images/Pork-Rib-Kota-7.jpeg" type="image/jpeg">
+            <img src="images/kota-fullhouse.svg" alt="Pork Rib Kota">
+          </picture>
+          <h4>Pork Rib Kota</h4>
+          <p class="price">R55</p>
+          <button class="button add-to-cart">Add to cart</button>
+        </article>
+      </div>
+    </section>
+
+  <!-- gallery removed; images are inside product cards now -->
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>&copy; 2025 Kota Corner | Designed by Mbhoni Maluleke</p>
+      <p class="small">Follow us: <a href="#">Facebook</a> · <a href="#">Instagram</a> · <a href="#">Twitter</a></p>
+    </div>
+  </footer>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal" aria-hidden="true">
+    <div class="cart-panel">
+      <header class="cart-header">
+        <h3>Your Order</h3>
+        <button id="cart-close" class="close-btn" aria-label="Close cart">✖</button>
+      </header>
+      <div id="cart-items" class="cart-items">
+        <p class="empty">Your cart is empty.</p>
+      </div>
+      <footer class="cart-footer">
+        <div class="total">Total: <strong id="cart-total">R0</strong></div>
+        <div class="cart-actions">
+          <button id="checkout-btn" class="button">Checkout</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

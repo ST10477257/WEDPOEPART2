@@ -1,0 +1,297 @@
+/* ===========================
+   Kota Corner — style.css
+   Complete, responsive, accessible
+   =========================== */
+
+/* ---------- Reset & base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+html,body { height: 100%; }
+html { font-size: 16px; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Arial, Helvetica, sans-serif;
+  background: #fffbe7;
+  color: #222;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- CSS variables (theme) ---------- */
+:root {
+  --brand: #d32f2f;
+  --accent: #ffd600;
+  --dark: #222;
+  --muted: #666;
+  --card: #ffffff;
+  --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  --radius: 10px;
+  --container-width: 1100px;
+}
+
+/* ---------- Utility / layout ---------- */
+.container, .wrap { max-width: var(--container-width); margin: 0 auto; padding: 18px; }
+img { display: block; max-width: 100%; height: auto; border-radius: 8px; }
+a { color: inherit; text-decoration: none; }
+h1,h2,h3,h4 { margin-top: 0; }
+
+/* ---------- Header (both variants supported) ---------- */
+/* Modern header used in index/menu */
+.site-header {
+  background: linear-gradient(90deg, var(--accent), #ffcf33);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+}
+/* Brand logo placement */
+.brand { display:flex; gap:12px; align-items:center; }
+.brand-logo img#site-logo { width: 72px; height: auto; border-radius: 8px; background: transparent; }
+.brand-text h1 { margin: 0; }
+.brand h1 { font-family: Georgia, serif; color: var(--brand); font-size: 1.6rem; margin: 0; }
+.tag { color: var(--dark); opacity: .95; font-size: .95rem; margin: 0; }
+
+/* Simpler header fallback (for about.html etc.) */
+header {
+  background: linear-gradient(90deg, var(--accent), #ffcf33);
+  padding: 12px 0;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+header > h1 { font-family: Georgia, serif; color: var(--brand); margin: 6px 0; font-size: 1.6rem; }
+header nav { margin-top: 8px; }
+
+/* ---------- Navigation ---------- */
+/* Primary nav (used by .main-nav with ul.nav-list) */
+.main-nav, nav {
+  background: var(--dark);
+}
+.nav-list, nav ul {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  margin: 0;
+  flex-wrap: wrap;
+}
+.nav-list a, nav a {
+  color: var(--accent);
+  font-weight: 700;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  transition: transform .15s ease, color .12s ease, background .12s ease;
+}
+.nav-list { justify-content: flex-start; }
+.nav-list a:hover, nav a:hover,
+.nav-list a:focus, nav a:focus {
+  background: rgba(255,255,255,0.04);
+  color: var(--brand);
+  transform: translateY(-2px);
+  outline: none;
+}
+.nav-list a.active, nav a.active {
+  background: rgba(255,255,255,0.05);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  background: var(--brand);
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+  transition: transform .12s ease, background .12s ease;
+}
+.button { box-shadow: 0 8px 20px rgba(211,47,47,0.12); }
+.button:hover, .button:focus { background: var(--accent); color: var(--brand); transform: translateY(-2px); }
+.button.ghost { background: transparent; border: 1px solid rgba(0,0,0,0.06); color: var(--dark); }
+.button.small { padding: 6px 10px; font-size: .9rem; }
+
+/* ---------- Hero ---------- */
+.hero { padding: 28px 0; }
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 20px;
+  align-items: center;
+}
+.hero-copy h2 { font-size: 2rem; color: var(--brand); margin-bottom: 8px; }
+.hero-copy p { color: var(--muted); margin-bottom: 12px; }
+.hero-media img { border-radius: var(--radius); max-height: 320px; object-fit: cover; }
+
+/* ---------- Featured / Highlights ---------- */
+.featured h3 { color: var(--brand); margin-bottom: 12px; }
+.highlights {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+.highlights article {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+/* ---------- Menu grid & items ---------- */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-top: 12px;
+}
+.menu-item {
+  background: var(--card);
+  padding: 14px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.menu-item:hover { transform: translateY(-6px); box-shadow: 0 18px 36px rgba(0,0,0,0.12); }
+.menu-item .button { width: 100%; margin-top: 8px; }
+.menu-item img { width: 100%; height: 160px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+.menu-item h4 { color: var(--brand); margin: 8px 0 6px; }
+.desc { color: var(--muted); font-size: .95rem; margin-bottom: 8px; }
+.price { font-weight: 800; margin-bottom: 10px; }
+
+/* Gallery removed; product cards contain images now */
+
+/* ---------- Specials grid ---------- */
+.specials-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 12px; }
+.special { background: var(--card); padding: 12px; border-radius: 10px; box-shadow: var(--shadow); text-align: center; }
+
+/* ---------- Forms ---------- */
+form { background: var(--card); padding: 14px; border-radius: 10px; box-shadow: var(--shadow); }
+label { display: block; margin-top: 8px; font-weight: 600; }
+input[type="text"], input[type="email"], textarea, select {
+  width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ddd; border-radius: 8px;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 3px solid rgba(211,47,47,0.12);
+  border-color: var(--brand);
+}
+
+/* ---------- Two-column layouts ---------- */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+
+/* ---------- Reviews / callouts ---------- */
+.review {
+  background: #fffbe7;
+  border-left: 6px solid var(--accent);
+  padding: 12px 16px;
+  margin: 12px 0;
+  border-radius: 6px;
+  font-style: italic;
+}
+
+/* ---------- Footer ---------- */
+footer, .site-footer {
+  background: var(--dark);
+  color: var(--accent);
+  padding: 14px 0;
+  margin-top: 24px;
+}
+.footer-inner { display:flex; flex-direction:column; align-items:center; gap:6px; }
+
+/* Promo banner */
+.promo { background: linear-gradient(90deg, rgba(211,47,47,0.06), rgba(255,214,0,0.04)); padding: 10px 0; margin-bottom: 10px; border-radius: 8px; }
+.promo-inner { max-width: var(--container-width); margin: 0 auto; padding: 8px 18px; color: var(--dark); font-weight:700; text-align:center; border-radius: 6px; }
+
+/* Header tweaks */
+.site-header { position: sticky; top: 0; z-index: 60; }
+.header-actions { display:flex; gap:8px; align-items:center; }
+.cart-btn { background: rgba(0,0,0,0.06); border: none; padding: 8px 10px; border-radius: 8px; cursor: pointer; }
+.cart-count { background: var(--brand); color: #fff; padding: 2px 6px; border-radius: 999px; font-size: .85rem; margin-left:6px; }
+
+/* Small layout polish */
+@media (max-width: 720px) {
+  .nav-list { justify-content: center; }
+  .hero-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Cart modal (supports both ids) ---------- */
+.cart-modal, #cart-modal, #cart-modal-2 {
+  position: fixed; inset: 0; display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.45); padding: 20px; z-index: 120;
+}
+.cart-modal[aria-hidden="false"], #cart-modal[aria-hidden="false"], #cart-modal-2[aria-hidden="false"] {
+  display: flex;
+}
+.cart-panel {
+  width: 100%; max-width: 520px; background: var(--card); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+.cart-header { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom: 1px solid #eee; }
+.cart-items { padding: 12px 16px; max-height: 340px; overflow:auto; }
+.cart-item { display:flex; gap: 12px; align-items:center; padding:10px 0; border-bottom: 1px dashed #eee; }
+.cart-item img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.cart-footer { display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-top: 1px solid #eee; }
+.close-btn { background: transparent; border: none; font-size: 1.1rem; cursor: pointer; }
+
+/* ---------- Small helpers ---------- */
+.lead { color: var(--muted); margin-bottom: 12px; }
+.small { font-size: .92rem; color: #fffbe7; opacity: .95; }
+.muted { color: var(--muted); }
+
+/* ---------- Accessibility & focus ---------- */
+:focus { outline: none; }
+:focus-visible { outline: 3px solid rgba(211,47,47,0.18); outline-offset: 3px; border-radius: 8px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { box-shadow: 0 0 0 3px rgba(211,47,47,0.08); }
+
+/* ---------- Responsive breakpoints ---------- */
+@media (max-width: 980px) {
+  .hero-grid { grid-template-columns: 1fr 320px; gap: 16px; }
+  .menu-grid { grid-template-columns: repeat(2, 1fr); }
+  .highlights { grid-template-columns: repeat(2, 1fr); }
+  .specials-grid { grid-template-columns: 1fr; }
+  /* gallery removed */
+}
+
+@media (max-width: 720px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .header-inner { flex-direction: column; gap: 12px; }
+  .nav-list, nav ul { flex-direction: column; align-items: center; gap: 8px; padding: 12px; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .two-col { grid-template-columns: 1fr; }
+  .hero-media img { max-height: 220px; object-fit: cover; }
+  /* gallery removed */
+}
+
+/* mobile small tweaks */
+@media (max-width: 420px) {
+  .brand h1 { font-size: 1.2rem; }
+  .hero-copy h2 { font-size: 1.4rem; }
+  .button { padding: 8px 12px; }
+  .nav-list a { padding: 8px 10px; font-size: .95rem; }
+  /* gallery removed */
+}
+
+/* reduce motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* ---------- Print safe ---------- */
+@media print {
+  .cart-modal, .nav-list, .button { display: none !important; }
+  body { background: #fff; color: #000; }
+  header, footer { display: none; }
+}
+
+/* ---------- End of file ---------- */
